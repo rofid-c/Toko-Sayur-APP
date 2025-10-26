@@ -36,7 +36,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   _gotoLoginSignUp() {
-    Navigator.pushNamed(context, AppRoutes.introLogin);
+    Navigator.pushNamed(context, AppRoutes.loginOrSignup);
   }
 
   @override

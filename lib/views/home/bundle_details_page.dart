@@ -80,7 +80,7 @@ class BundleDetailsPage extends StatelessWidget {
                         ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
+                  const Text(
                     'This bundle contains a variety of fresh products, perfect for your needs!',
                   ),
                 ],

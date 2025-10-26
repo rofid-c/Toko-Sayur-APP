@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "62760908095",
+    "firebase_url": "https://project-toko-sayur1-7248-742a7-default-rtdb.firebaseio.com",
+    "project_id": "project-toko-sayur1-7248-742a7",
+    "storage_bucket": "project-toko-sayur1-7248-742a7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62760908095:android:57a8bdab79a1c0befccf8a",
+        "android_client_info": {
+          "package_name": "com.android.application"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOI_KCkZKLJROJqOyX5SPxSW4B6C6U0pA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62760908095:android:c4b6f9ca017b0a6dfccf8a",
+        "android_client_info": {
+          "package_name": "com.android.itelS23"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOI_KCkZKLJROJqOyX5SPxSW4B6C6U0pA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -17,7 +17,7 @@ class EmptySavePage extends StatelessWidget {
           SizedBox(
             width: MediaQuery.of(context).size.width * 0.7,
             child: Padding(
-              padding: EdgeInsets.all(AppDefaults.padding * 2),
+              padding: const EdgeInsets.all(AppDefaults.padding * 2),
               child: AspectRatio(
                 aspectRatio: 1 / 1,
                 child: Image.asset(

@@ -15,7 +15,7 @@ class PopularPacks extends StatelessWidget {
     return Column(
       children: [
         TitleAndActionButton(
-          title: 'Popular Packs',
+          title: 'Paket Populer',
           onTap: () => Navigator.pushNamed(context, AppRoutes.popularItems),
         ),
         SingleChildScrollView(

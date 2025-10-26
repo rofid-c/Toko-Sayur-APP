@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/constants.dart';
-import '../../../core/constants/app_images.dart'; // ✅ tambahkan jika pakai AppImages
+// ✅ tambahkan jika pakai AppImages
 
 class AdSpace extends StatelessWidget {
   const AdSpace({

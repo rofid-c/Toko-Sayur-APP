@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../views/home/components/animated_dots.dart';
 import '../constants/constants.dart';
@@ -36,7 +35,7 @@ class _ProductImagesSliderState extends State<ProductImagesSlider> {
     super.dispose();
   }
 
-  // ✅ DIUBAH: Tambahkan fungsi untuk cek apakah path adalah URL
+  // ✅ HELPER: Check if the path is a network URL
   bool _isUrl(String path) {
     return path.startsWith('http://') || path.startsWith('https://');
   }
@@ -50,62 +49,35 @@ class _ProductImagesSliderState extends State<ProductImagesSlider> {
         borderRadius: AppDefaults.borderRadius,
       ),
       height: MediaQuery.of(context).size.height * 0.35,
-      child: Stack(
+      // ❌ REMOVED: Stack and Positioned widget that contained the heart icon.
+      child: Column(
         children: [
-          Column(
-            children: [
-              Expanded(
-                child: PageView.builder(
-                  controller: controller,
-                  onPageChanged: (v) {
-                    currentIndex = v;
-                    setState(() {});
-                  },
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.all(AppDefaults.padding),
-                      child: AspectRatio(
-                        aspectRatio: 1 / 1,
-                        child:
-                            // ✅ DIUBAH: Gunakan Image.asset jika bukan URL
-                            _isUrl(images[index])
-                                ? NetworkImageWithLoader(images[index],
-                                    fit: BoxFit.contain)
-                                : Image.asset(images[index],
-                                    fit: BoxFit.contain),
-                      ),
-                    );
-                  },
-                  itemCount: images.length,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(AppDefaults.padding),
-                child: AnimatedDots(
-                  totalItems: images.length,
-                  currentIndex: currentIndex,
-                ),
-              )
-            ],
-          ),
-          Positioned(
-            right: 0,
-            child: Material(
-              color: Colors.transparent,
-              borderRadius: AppDefaults.borderRadius,
-              child: IconButton(
-                onPressed: () {},
-                iconSize: 56,
-                constraints: const BoxConstraints(minHeight: 56, minWidth: 56),
-                icon: Container(
+          Expanded(
+            child: PageView.builder(
+              controller: controller,
+              onPageChanged: (v) {
+                currentIndex = v;
+                setState(() {});
+              },
+              itemBuilder: (context, index) {
+                return Padding(
                   padding: const EdgeInsets.all(AppDefaults.padding),
-                  decoration: const BoxDecoration(
-                    color: AppColors.scaffoldBackground,
-                    shape: BoxShape.circle,
+                  child: AspectRatio(
+                    aspectRatio: 1 / 1,
+                    child: _isUrl(images[index])
+                        ? NetworkImageWithLoader(images[index], fit: BoxFit.contain)
+                        : Image.asset(images[index], fit: BoxFit.contain),
                   ),
-                  child: SvgPicture.asset(AppIcons.heart),
-                ),
-              ),
+                );
+              },
+              itemCount: images.length,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(AppDefaults.padding),
+            child: AnimatedDots(
+              totalItems: images.length,
+              currentIndex: currentIndex,
             ),
           )
         ],

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 // import '../../core/constants/constants.dart';
 import '../../views/menu/category_page.dart';
-import '../../core/routes/app_routes.dart';
 import 'components/category_tile.dart';
 
 class MenuPage extends StatelessWidget {

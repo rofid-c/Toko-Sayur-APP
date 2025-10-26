@@ -16,25 +16,25 @@ class ItemTotalsAndPrice extends StatelessWidget {
       child: Column(
         children: [
           ItemRow(
-            title: 'Total Item',
+            title: 'Total Barang',
             value: '8',
           ),
           ItemRow(
-            title: 'Weight',
+            title: 'Berat',
             value: '3.65 Kg',
           ),
           ItemRow(
-            title: 'Price',
-            value: '\$ 80',
+            title: 'Harga',
+            value: 'Rp 80',
           ),
           ItemRow(
-            title: 'Shipping Cost',
-            value: '\$ 10.53',
+            title: 'Biaya Pengiriman',
+            value: 'Rp 10.53',
           ),
           DottedDivider(),
           ItemRow(
-            title: 'Total Price',
-            value: '\$ 90.53',
+            title: 'Total Harga',
+            value: 'Rp 90.53',
           ),
         ],
       ),

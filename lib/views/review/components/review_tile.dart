@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../core/components/network_image.dart';
 import '../../../core/components/review_stars.dart';
 import '../../../core/constants/constants.dart';
 

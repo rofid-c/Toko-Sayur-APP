@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:grocery/core/data/cart_data.dart';
 import 'package:grocery/core/models/dummy_product_model.dart';
 import 'package:grocery/core/providers/wishlist_provider.dart';
 import 'package:provider/provider.dart';
@@ -52,7 +53,28 @@ class ProductDetailsPage extends StatelessWidget {
             onBuyButtonTap: () {
               Navigator.pushNamed(context, AppRoutes.checkoutPage);
             },
-            onCartButtonTap: () {},
+            onCartButtonTap: () {
+              final currentCartItems = cartItemsNotifier.value;
+              final updatedCartItems = [...currentCartItems, product];
+              cartItemsNotifier.value = updatedCartItems;
+
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('${product.name} telah ditambahkan ke troli Anda'),
+                  behavior: SnackBarBehavior.floating,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppDefaults.padding),
+                  ),
+                  action: SnackBarAction(
+                    label: 'Lihat Troli',
+                    textColor: Colors.white,
+                    onPressed: () {
+                      Navigator.pushNamed(context, AppRoutes.cartPage);
+                    },
+                  ),
+                ),
+              );
+            },
           ),
         ),
       ),
@@ -72,7 +94,7 @@ class ProductDetailsPage extends StatelessWidget {
                         ),
                   ),
                   const SizedBox(height: 8),
-                  Text('Weight: ${product.weight}'),
+                  Text('Berat: ${product.weight}'),
                 ],
               ),
             ),
@@ -92,7 +114,7 @@ class ProductDetailsPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Product Details',
+                    'Rincian Produk',
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                           color: Colors.black,
@@ -100,7 +122,7 @@ class ProductDetailsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'This is a fresh and high-quality ${product.name.toLowerCase()}. Perfect for your daily meals!',
+                    'Ini adalah ${product.name.toLowerCase()} yang segar dan berkualitas tinggi. Sempurna untuk makanan harian Anda!',
                   ),
                 ],
               ),

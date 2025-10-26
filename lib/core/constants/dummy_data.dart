@@ -5,7 +5,7 @@ class Dummy {
   /// List Of Dummy Products
   static List<ProductModel> products = [
     ProductModel(
-      name: 'Banana',
+      name: 'Pisang',
       weight: '800 gm',
       cover: 'assets/images/product08.png',
       images: ['assets/images/product08.png'],
@@ -13,7 +13,7 @@ class Dummy {
       mainPrice: 20,
     ),
     ProductModel(
-      name: 'Grape',
+      name: 'Anggur',
       weight: '500 gm',
       cover: 'assets/images/product01.png',
       images: ['assets/images/product01.png'],
@@ -21,7 +21,7 @@ class Dummy {
       mainPrice: 15,
     ),
     ProductModel(
-      name: 'Cherry',
+      name: 'Ceri',
       weight: '1 Kg',
       cover: 'assets/images/product02.png',
       images: ['assets/images/product02.png'],
@@ -29,7 +29,7 @@ class Dummy {
       mainPrice: 20,
     ),
     ProductModel(
-      name: 'Strawberry',
+      name: 'Stroberi',
       weight: '1 Kg',
       cover: 'assets/images/product03.png',
       images: ['assets/images/product03.png'],
@@ -37,7 +37,7 @@ class Dummy {
       mainPrice: 20,
     ),
     ProductModel(
-      name: 'Manggo',
+      name: 'Mangga',
       weight: '1 Kg',
       cover: 'assets/images/product04.png',
       images: ['assets/images/product04.png'],
@@ -45,7 +45,7 @@ class Dummy {
       mainPrice: 40,
     ),
     ProductModel(
-      name: 'Avocado',
+      name: 'Alpukat',
       weight: '1 Kg',
       cover: 'assets/images/product05.png',
       images: ['assets/images/product05.png'],
@@ -53,7 +53,7 @@ class Dummy {
       mainPrice: 50,
     ),
     ProductModel(
-      name: 'Apple',
+      name: 'Apel',
       weight: '1 Kg',
       cover: 'assets/images/product06.png',
       images: ['assets/images/product06.png'],
@@ -61,7 +61,7 @@ class Dummy {
       mainPrice: 20,
     ),
     ProductModel(
-      name: 'Dragon Fruit',
+      name: 'Buah Naga',
       weight: '1 Kg',
       cover: 'assets/images/product07.png',
       images: ['assets/images/product07.png'],
@@ -70,7 +70,7 @@ class Dummy {
     ),
     // SAYURR
     ProductModel(
-      name: 'Potato',
+      name: 'Kentang',
       weight: '1 Kg',
       cover: 'assets/images/kentang.png',
       images: ['assets/images/kentang.png'],
@@ -78,7 +78,7 @@ class Dummy {
       mainPrice: 25,
     ),
     ProductModel(
-      name: 'Cucumber',
+      name: 'Timun',
       weight: '1 Kg',
       cover: 'assets/images/timun.png',
       images: ['assets/images/timun.png'],
@@ -86,7 +86,7 @@ class Dummy {
       mainPrice: 25,
     ),
     ProductModel(
-      name: 'Chili',
+      name: 'Cabai',
       weight: '1 Kg',
       cover: 'assets/images/cabai.png',
       images: ['assets/images/cabai.png'],
@@ -94,7 +94,7 @@ class Dummy {
       mainPrice: 23,
     ),
     ProductModel(
-      name: 'Garlic',
+      name: 'Bawang Putih',
       weight: '1 Kg',
       cover: 'assets/images/baput.png',
       images: ['assets/images/baput.png'],
@@ -102,7 +102,7 @@ class Dummy {
       mainPrice: 25,
     ),
     ProductModel(
-      name: 'Red Onion',
+      name: 'Bawang Merah',
       weight: '1 Kg',
       cover: 'assets/images/bamer.png',
       images: ['assets/images/bamer.png'],
@@ -110,7 +110,7 @@ class Dummy {
       mainPrice: 25,
     ),
     ProductModel(
-      name: 'Cabbage',
+      name: 'Kubis',
       weight: '1 Kg',
       cover: 'assets/images/kol.png',
       images: ['assets/images/kol.png'],
@@ -118,7 +118,7 @@ class Dummy {
       mainPrice: 25,
     ),
     ProductModel(
-      name: 'Spinach',
+      name: 'Bayam',
       weight: '1 Kg',
       cover: 'assets/images/bayam.png',
       images: ['assets/images/bayam.png'],
@@ -126,7 +126,7 @@ class Dummy {
       mainPrice: 15,
     ),
     ProductModel(
-      name: 'Carrot',
+      name: 'Wortel',
       weight: '1 Kg',
       cover: 'assets/images/wortel.png',
       images: ['assets/images/wortel.png'],
@@ -136,7 +136,7 @@ class Dummy {
 
     // DAGING
     ProductModel(
-      name: 'Sapi',
+      name: 'Daging Sapi',
       weight: '1 Kg',
       cover: 'assets/images/____.png',
       images: ['assets/images/___.png'],
@@ -144,7 +144,7 @@ class Dummy {
       mainPrice: 150,
     ),
     ProductModel(
-      name: 'Ayam',
+      name: 'Daging Ayam',
       weight: '1 Kg',
       cover: 'assets/images/______.png',
       images: ['assets/images/_____.png'],
@@ -152,7 +152,7 @@ class Dummy {
       mainPrice: 100,
     ),
     ProductModel(
-      name: 'Salmon',
+      name: 'Ikan Salmon',
       weight: '1 Kg',
       cover: 'assets/images/______.png',
       images: ['assets/images/____.png'],
@@ -160,7 +160,7 @@ class Dummy {
       mainPrice: 90,
     ),
     ProductModel(
-      name: 'Babi',
+      name: 'Daging Babi',
       weight: '500 gr',
       cover: 'assets/images/_____.png',
       images: ['assets/images/_____.png'],
@@ -168,7 +168,7 @@ class Dummy {
       mainPrice: 75,
     ),
     ProductModel(
-      name: 'Kambing',
+      name: 'Daging Kambing',
       weight: '1 Kg',
       cover: 'assets/images/_____.png',
       images: ['assets/images/____.png'],
@@ -180,46 +180,46 @@ class Dummy {
   /// List Of Dummy Bundles
   static List<BundleModel> bundles = [
     BundleModel(
-      name: 'Pack 1',
+      name: 'Paket 1',
       cover: 'assets/images/sayur01.png',
       items: [
         {
-          'name': 'Red Onion',
+          'name': 'Bawang Merah',
           'image': 'assets/images/bamer.png',
           'quantity': '1 Kg'
         },
         {
-          'name': 'Garlic',
+          'name': 'Bawang Putih',
           'image': 'assets/images/baput.png',
           'quantity': '1 Kg'
         },
         {
-          'name': 'Carrot',
+          'name': 'Wortel',
           'image': 'assets/images/wortel.png',
           'quantity': '500 gr'
         },
         {
-          'name': 'Spinach',
+          'name': 'Bayam',
           'image': 'assets/images/bayam.png',
-          'quantity': '1 bunch'
+          'quantity': '1 ikat'
         },
         {
-          'name': 'Chili',
+          'name': 'Cabai',
           'image': 'assets/images/cabai.png',
           'quantity': '300 gr'
         },
         {
-          'name': 'Potato',
+          'name': 'Kentang',
           'image': 'assets/images/kentang.png',
           'quantity': '400 gr'
         },
         {
-          'name': 'Cabbage',
+          'name': 'Kubis',
           'image': 'assets/images/kol.png',
           'quantity': '250 gr'
         },
         {
-          'name': 'Cucumber',
+          'name': 'Timun',
           'image': 'assets/images/timun.png',
           'quantity': '200 gr'
         },
@@ -227,34 +227,34 @@ class Dummy {
       price: 80,
       mainPrice: 100,
       weight: '3.65 Kg',
-      size: 'Large',
+      size: 'Besar',
     ),
     BundleModel(
-      name: 'Pack 2',
+      name: 'Paket 2',
       cover: 'assets/images/sayur02.png',
       items: [
         {
-          'name': 'Red Onion',
+          'name': 'Bawang Merah',
           'image': 'assets/images/bamer.png',
           'quantity': '500 rg'
         },
         {
-          'name': 'Garlic',
+          'name': 'Bawang Putih',
           'image': 'assets/images/baput.png',
           'quantity': '500 gr'
         },
         {
-          'name': 'Carrot',
+          'name': 'Wortel',
           'image': 'assets/images/wortel.png',
           'quantity': '100 gr'
         },
         {
-          'name': 'Chili',
+          'name': 'Cabai',
           'image': 'assets/images/cabai.png',
           'quantity': '150 gr'
         },
         {
-          'name': 'Cabbage',
+          'name': 'Kubis',
           'image': 'assets/images/kol.png',
           'quantity': '50 gr'
         },
@@ -262,34 +262,34 @@ class Dummy {
       price: 70,
       mainPrice: 87,
       weight: '1,5 kg',
-      size: 'medium',
+      size: 'Sedang',
     ),
     BundleModel(
-      name: 'Pack 3',
+      name: 'Paket 3',
       cover: 'assets/images/sayur03.png',
       items: [
         {
-          'name': 'Red Onion',
+          'name': 'Bawang Merah',
           'image': 'assets/images/bamer.png',
           'quantity': '1 Kg'
         },
         {
-          'name': 'Garlic',
+          'name': 'Bawang Putih',
           'image': 'assets/images/baput.png',
           'quantity': '100 '
         },
         {
-          'name': 'Spinach',
+          'name': 'Bayam',
           'image': 'assets/images/bayam.png',
-          'quantity': '1 bunch'
+          'quantity': '1 ikat'
         },
         {
-          'name': 'Carrot',
+          'name': 'Wortel',
           'image': 'assets/images/wortel.png',
           'quantity': '150 gr'
         },
         {
-          'name': 'Chili',
+          'name': 'Cabai',
           'image': 'assets/images/cabai.png',
           'quantity': '100 gr'
         },
@@ -297,34 +297,34 @@ class Dummy {
       price: 50,
       mainPrice: 75,
       weight: '1.38 Kg',
-      size: 'small',
+      size: 'Kecil',
     ),
     BundleModel(
-      name: 'Pack 4',
+      name: 'Paket 4',
       cover: 'assets/images/sayur04.png',
       items: [
         {
-          'name': 'Garlic',
+          'name': 'Bawang Putih',
           'image': 'assets/images/baput.png',
           'quantity': '200 gr'
         },
         {
-          'name': 'Carrot',
+          'name': 'Wortel',
           'image': 'assets/images/wortel.png',
           'quantity': '200 gr'
         },
         {
-          'name': 'Chili',
+          'name': 'Cabai',
           'image': 'assets/images/cabai.png',
           'quantity': '50 gr'
         },
         {
-          'name': 'Potato',
+          'name': 'Kentang',
           'image': 'assets/images/kentang.png',
           'quantity': '130 gr'
         },
         {
-          'name': 'Cucumber',
+          'name': 'Timun',
           'image': 'assets/images/timun.png',
           'quantity': '50 gr'
         },
@@ -332,7 +332,7 @@ class Dummy {
       price: 35,
       mainPrice: 50,
       weight: '0,78 Kg',
-      size: 'small',
+      size: 'Kecil',
     ),
     // Tambahkan Pack 2, 3, 4 sesuai format di atas
   ];

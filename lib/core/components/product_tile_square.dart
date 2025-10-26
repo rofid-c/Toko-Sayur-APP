@@ -70,7 +70,7 @@ class ProductTileSquare extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '\$${data.price.toInt()}',
+                          'Rp${data.price.toInt()}',
                           style: Theme.of(context)
                               .textTheme
                               .titleLarge
@@ -78,7 +78,7 @@ class ProductTileSquare extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '\$${data.mainPrice}',
+                          'Rp${data.mainPrice.toInt()}',
                           style:
                               Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     decoration: TextDecoration.lineThrough,

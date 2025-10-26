@@ -5,7 +5,6 @@ import '../../core/components/price_and_quantity.dart';
 import '../../core/components/product_images_slider.dart';
 import '../../core/components/review_row_button.dart';
 import '../../core/constants/constants.dart';
-import '../../core/constants/dummy_data.dart';
 import '../../core/routes/app_routes.dart';
 import 'components/bundle_meta_data.dart';
 import 'components/bundle_pack_details.dart';
