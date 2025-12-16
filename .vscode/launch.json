@@ -5,6 +5,7 @@
     "version": "0.2.0",
     "configurations": [
         
+        
         {
             "name": "pojektokosayur (Flutter sdk gphone64 x86 64)",
             "program": "lib/main.dart",

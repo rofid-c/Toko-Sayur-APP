@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/constants.dart'; // ✅ DIUBAH: hapus network_image karena tidak dipakai lagi
+import '../../../core/components/network_image.dart';
+import '../../../core/constants/constants.dart';
 
 class CategoryTile extends StatelessWidget {
   const CategoryTile({
@@ -36,11 +37,9 @@ class CategoryTile extends StatelessWidget {
                 width: 36,
                 child: AspectRatio(
                   aspectRatio: 1 / 1,
-                  child: Image.asset(
-                    // ✅ DIUBAH: dari NetworkImageWithLoader jadi Image.asset
-                    imageLink, // ✅ DIUBAH: tetap pakai imageLink tapi untuk asset
-                    fit: BoxFit
-                        .contain, // ✅ DIUBAH: tetap ditambahkan agar gambar proporsional
+                  child: NetworkImageWithLoader(
+                    imageLink,
+                    fit: BoxFit.contain,
                   ),
                 ),
               ),

@@ -1,7 +1,7 @@
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/constants/constants.dart';
 import '../../../core/routes/app_routes.dart';
@@ -12,9 +12,7 @@ import 'social_logins.dart';
 import 'dont_have_account_row.dart';
 
 class LoginPageForm extends StatefulWidget {
-  const LoginPageForm({
-    super.key,
-  });
+  const LoginPageForm({super.key});
 
   @override
   State<LoginPageForm> createState() => _LoginPageFormState();
@@ -49,17 +47,18 @@ class _LoginPageFormState extends State<LoginPageForm> {
     setState(() => _isLoading = true);
 
     try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
-        email: _emailController.text,
-        password: _passwordController.text,
+      final supabase = Supabase.instance.client;
+      await supabase.auth.signInWithPassword(
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
       );
       
       if(mounted) {
         Navigator.pushNamedAndRemoveUntil(context, AppRoutes.entryPoint, (route) => false);
       }
 
-    } on FirebaseAuthException catch (e) {
-      _showErrorSnackbar(e.message ?? 'Login failed. Please check your credentials.');
+    } on AuthException catch (e) {
+      _showErrorSnackbar(e.message);
     } catch (e) {
       _showErrorSnackbar('An unexpected error occurred. Please try again.');
     }

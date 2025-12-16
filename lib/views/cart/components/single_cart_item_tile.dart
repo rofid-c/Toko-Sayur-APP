@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:grocery/core/data/cart_data.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/components/network_image.dart';
 import '../../../core/constants/constants.dart';
-import '../../../core/models/dummy_product_model.dart';
+import '../../../core/models/product_model.dart';
+import '../../../core/providers/cart_provider.dart';
 
 class SingleCartItemTile extends StatelessWidget {
   const SingleCartItemTile({
     super.key,
     required this.product,
-    required this.index,
   });
 
   final ProductModel product;
-  final int index;
 
   @override
   Widget build(BuildContext context) {
@@ -46,9 +45,8 @@ class SingleCartItemTile extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-                Text(product.weight ?? ''),
                 Text(
-                  '\$${product.price}',
+                  'Rp${product.price}',
                   style: Theme.of(context)
                       .textTheme
                       .titleMedium
@@ -59,10 +57,15 @@ class SingleCartItemTile extends StatelessWidget {
           ),
           IconButton(
             onPressed: () {
-              final updatedCartItems =
-                  List<ProductModel>.from(cartItemsNotifier.value);
-              updatedCartItems.removeAt(index);
-              cartItemsNotifier.value = updatedCartItems;
+              // Menggunakan CartProvider untuk menghapus item
+              Provider.of<CartProvider>(context, listen: false).removeItem(product);
+
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Item dihapus dari keranjang'),
+                  duration: Duration(seconds: 1),
+                ),
+              );
             },
             icon: const Icon(Icons.delete_outline, color: Colors.red),
           )

@@ -1,44 +1,37 @@
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'core/providers/cart_provider.dart';
 import 'core/providers/wishlist_provider.dart';
 import 'core/routes/app_routes.dart';
 import 'core/routes/on_generate_route.dart';
 import 'core/themes/app_themes.dart';
 
 void main() async {
+  // Pastikan semua plugin siap sebelum kode lain dijalankan
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: const FirebaseOptions(
-      apiKey: "AIzaSyCKQEKUNzMyr2hVq1zQSlxJa0nJnFFxB1I",
-      authDomain: "project-toko-sayur1-7248-742a7.firebaseapp.com",
-      databaseURL: "https://project-toko-sayur1-7248-742a7-default-rtdb.firebaseio.com",
-      projectId: "project-toko-sayur1-7248-742a7",
-      storageBucket: "project-toko-sayur1-7248-742a7.appspot.com",
-      messagingSenderId: "62760908095",
-      appId: "1:62760908095:web:a2f4941c72bb80a7fccf8a"
-    ),
+
+  // Inisialisasi Supabase
+  await Supabase.initialize(
+    url: 'https://cdyjczaylxczfcqlzuxr.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNkeWpjemF5bHhjemZjcWx6dXhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQyOTU4MzksImV4cCI6MjA3OTg3MTgzOX0.v5hEFMixtP3VjJihfDuFkWBrduQb1Mlby_CIVCuIEU0',
   );
+
+  // Menjalankan aplikasi setelah layanan siap
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => WishlistProvider(),
-      child: const MyApp(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => WishlistProvider()),
+        ChangeNotifierProvider(create: (context) => CartProvider()),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Grocery App',
+        theme: AppTheme.defaultTheme,
+        initialRoute: AppRoutes.onboarding,
+        onGenerateRoute: RouteGenerator.onGenerate,
+      ),
     ),
   );
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'eGrocery',
-      theme: AppTheme.defaultTheme,
-      onGenerateRoute: RouteGenerator.onGenerate,
-      initialRoute: AppRoutes.onboarding,
-    );
-  }
 }

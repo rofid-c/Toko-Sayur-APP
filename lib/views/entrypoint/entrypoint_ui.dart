@@ -62,7 +62,8 @@ class _EntryPointUIState extends State<EntryPointUI> {
         backgroundColor: AppColors.primary,
         child: SvgPicture.asset(AppIcons.cart),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButtonLocation:
+          FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: AppBottomNavigationBar(
         currentIndex: currentIndex,
         onNavTap: onBottomNavigationTap,

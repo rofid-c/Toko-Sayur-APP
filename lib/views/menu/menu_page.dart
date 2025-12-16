@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../core/models/category_model.dart';
+import '../../core/services/product_service.dart';
 
-// import '../../core/constants/constants.dart';
 import '../../views/menu/category_page.dart';
 import 'components/category_tile.dart';
 
@@ -21,78 +22,70 @@ class MenuPage extends StatelessWidget {
                 ),
           ),
           const SizedBox(height: 16),
-          const CateogoriesGrid()
+          const Expanded(
+            child: CategoriesGrid(),
+          ),
         ],
       ),
     );
   }
 }
 
-class CateogoriesGrid extends StatelessWidget {
-  const CateogoriesGrid({
-    super.key,
-  });
+class CategoriesGrid extends StatefulWidget {
+  const CategoriesGrid({super.key});
+
+  @override
+  _CategoriesGridState createState() => _CategoriesGridState();
+}
+
+class _CategoriesGridState extends State<CategoriesGrid> {
+  late Future<List<CategoryModel>> _categoriesFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _categoriesFuture = ProductService().getCategories();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: GridView.count(
-        crossAxisCount: 3,
-        children: [
-          CategoryTile(
-            imageLink: 'assets/images/product05.png',
-            label: 'Fruits',
-            // onTap: () {
-            //   Navigator.pushNamed(context, AppRoutes.categoryDetails);
-            // },
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const CategoryProductPage(category: 'Fruits'),
-                ),
-              );
-            },
+    return FutureBuilder<List<CategoryModel>>(
+      future: _categoriesFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.hasError) {
+          return Center(child: Text('Error: ${snapshot.error}'));
+        }
+        if (!snapshot.hasData || snapshot.data!.isEmpty) {
+          return const Center(child: Text('Tidak ada kategori.'));
+        }
+
+        final categories = snapshot.data!;
+
+        return GridView.builder(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
           ),
-          CategoryTile(
-            imageLink: 'assets/images/wortel.png',
-            label: 'Vegetables',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) =>
-                      const CategoryProductPage(category: 'Vegetables'),
-                ),
-              );
-            },
-          ),
-          CategoryTile(
-            imageLink: 'assets/images/Daging.png',
-            label: 'Daging',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const CategoryProductPage(category: 'Daging'),
-                ),
-              );
-            },
-          ),
-          CategoryTile(
-            imageLink: 'assets/images/sayur01.png',
-            label: 'Pack',
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const CategoryProductPage(category: 'Pack'),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
+          itemCount: categories.length,
+          itemBuilder: (context, index) {
+            final category = categories[index];
+            return CategoryTile(
+              imageLink: category.iconUrl,
+              label: category.name,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => CategoryProductPage(category: category.name),
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
     );
   }
 }

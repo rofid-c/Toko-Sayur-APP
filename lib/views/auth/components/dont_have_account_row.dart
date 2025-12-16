@@ -14,7 +14,8 @@ class DontHaveAccountRow extends StatelessWidget {
       children: [
         const Text('Don\'t Have Account?'),
         TextButton(
-          onPressed: () => Navigator.pushNamed(context, AppRoutes.signup),
+          // NAVIGASI DIPERBAIKI: Mengarah ke halaman pendaftaran terpadu
+          onPressed: () => Navigator.pushNamed(context, AppRoutes.loginOrSignup),
           child: const Text('Sign Up'),
         ),
       ],

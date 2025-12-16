@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:grocery/core/data/cart_data.dart';
-import 'package:grocery/core/models/dummy_product_model.dart';
+import 'package:provider/provider.dart';
+
+import 'package:grocery/core/models/product_model.dart';
+import 'package:grocery/core/providers/cart_provider.dart';
 
 import '../constants/constants.dart';
-import '../models/dummy_bundle_model.dart';
+import '../models/bundle_model.dart';
 import '../routes/app_routes.dart';
 import 'network_image.dart';
 
@@ -12,11 +14,11 @@ class BundleTileSquare extends StatelessWidget {
   const BundleTileSquare({
     super.key,
     required this.data,
-    required this.index, // ✅
+    required this.index,
   });
 
   final BundleModel data;
-  final int index; // ✅
+  final int index;
 
   @override
   Widget build(BuildContext context) {
@@ -28,13 +30,13 @@ class BundleTileSquare extends StatelessWidget {
           Navigator.pushNamed(
             context,
             AppRoutes.bundleProduct,
-            arguments: index, // ✅
+            arguments: index,
           );
         },
         borderRadius: AppDefaults.borderRadius,
         child: Container(
           width: 176,
-          height: 300, // This will fix the unbounded height error
+          height: 300,
           padding: const EdgeInsets.all(AppDefaults.padding),
           decoration: BoxDecoration(
             border: Border.all(width: 0.1, color: AppColors.placeholder),
@@ -104,6 +106,7 @@ class BundleTileSquare extends StatelessWidget {
                     child: ElevatedButton(
                       onPressed: () {
                         final product = ProductModel(
+                          id: 'bundle_${data.name}',
                           name: data.name,
                           cover: data.cover,
                           images: [data.cover],
@@ -111,9 +114,17 @@ class BundleTileSquare extends StatelessWidget {
                           mainPrice: data.mainPrice,
                           weight: data.itemNames.join(', '),
                         );
-                        final currentCartItems = cartItemsNotifier.value;
-                        final updatedCartItems = [...currentCartItems, product];
-                        cartItemsNotifier.value = updatedCartItems;
+                        // Menggunakan CartProvider untuk menambah item
+                        Provider.of<CartProvider>(context, listen: false)
+                            .addItem(product);
+
+                        // Memberi feedback ke pengguna
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Item ditambahkan ke keranjang'),
+                            duration: Duration(seconds: 1),
+                          ),
+                        );
                       },
                       style: ElevatedButton.styleFrom(
                         shape: const CircleBorder(),

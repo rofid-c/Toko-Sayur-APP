@@ -1,6 +1,6 @@
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/components/app_back_button.dart';
 import '../../core/constants/app_colors.dart';
@@ -41,21 +41,31 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
     setState(() => _isLoading = true);
 
     try {
-      await FirebaseAuth.instance.sendPasswordResetEmail(email: _emailController.text);
+      final supabase = Supabase.instance.client;
+      await supabase.auth.resetPasswordForEmail(_emailController.text.trim());
       _showSnackbar('Password reset email sent successfully. Please check your inbox.');
-      if(mounted) {
+      if (mounted) {
         Navigator.pop(context);
       }
-    } on FirebaseAuthException catch (e) {
-      _showSnackbar(e.message ?? 'Failed to send email. Please try again.', isError: true);
+    } on AuthException catch (e) {
+      _showSnackbar(e.message, isError: true);
     } catch (e) {
-      _showSnackbar('An unexpected error occurred. Please try again.', isError: true);
-    }
-    finally {
-      if(mounted) {
+      _showErrorSnackbar('An unexpected error occurred. Please try again.', isError: true);
+    } finally {
+      if (mounted) {
         setState(() => _isLoading = false);
       }
     }
+  }
+
+  void _showErrorSnackbar(String message, {required bool isError}) {
+     if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message, style: const TextStyle(color: Colors.white)),
+        backgroundColor: isError ? Colors.red : Colors.green,
+      ),
+    );
   }
 
   @override

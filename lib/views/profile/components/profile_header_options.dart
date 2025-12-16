@@ -30,13 +30,6 @@ class ProfileHeaderOptions extends StatelessWidget {
             },
           ),
           ProfileSqureTile(
-            label: 'Voucher',
-            icon: AppIcons.voucher,
-            onTap: () {
-              Navigator.pushNamed(context, AppRoutes.coupon);
-            },
-          ),
-          ProfileSqureTile(
             label: 'Address',
             icon: AppIcons.homeProfile,
             onTap: () {

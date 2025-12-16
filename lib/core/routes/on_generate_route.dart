@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:grocery/core/models/dummy_bundle_model.dart';
-import 'package:grocery/core/models/dummy_product_model.dart';
+import 'package:grocery/core/models/product_model.dart'; // <-- PERUBAHAN DI SINI
 
 import '../../views/auth/forget_password_page.dart';
 import '../../views/auth/login_or_signup_page.dart';
@@ -140,7 +140,7 @@ class RouteGenerator {
         return CupertinoPageRoute(builder: (_) => const ProfileEditPage());
 
       case AppRoutes.newAddress:
-        return CupertinoPageRoute(builder: (_) => const NewAddressPage());
+        return CupertinoPageRoute(builder: (_) =>  NewAddressPage());
 
       case AppRoutes.deliveryAddress:
         return CupertinoPageRoute(builder: (_) => const AddressPage());

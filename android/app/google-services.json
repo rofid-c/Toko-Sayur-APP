@@ -43,6 +43,44 @@
           "other_platform_oauth_client": []
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62760908095:android:41bd1305040bfb02fccf8a",
+        "android_client_info": {
+          "package_name": "com.example.pojektokosayur"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOI_KCkZKLJROJqOyX5SPxSW4B6C6U0pA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62760908095:android:eda3aff0b7a37664fccf8a",
+        "android_client_info": {
+          "package_name": "com.example.temp_clean_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOI_KCkZKLJROJqOyX5SPxSW4B6C6U0pA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
     }
   ],
   "configuration_version": "1"

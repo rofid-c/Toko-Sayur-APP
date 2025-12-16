@@ -1,14 +1,14 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../core/models/dummy_product_model.dart';
+import '../../core/models/product_model.dart'; // <--- PERUBAHAN DI SINI
+import '../../core/services/product_service.dart'; // <--- PERUBAHAN DI SINI
 
 import '../../core/components/app_back_button.dart';
 import '../../core/components/product_tile_square.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_defaults.dart';
 import '../../core/constants/app_icons.dart';
-import '../../core/constants/dummy_data.dart';
 import '../../core/utils/ui_util.dart';
 import 'dialogs/product_filters_dialog.dart';
 
@@ -20,8 +20,20 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
+  List<ProductModel> _allProducts = [];
   List<ProductModel> _searchResults = [];
   String _searchQuery = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProducts();
+  }
+
+  Future<void> _loadProducts() async {
+    _allProducts = await ProductService().getProducts();
+    setState(() {});
+  }
 
   void _onSearchChanged(String query) {
     setState(() {
@@ -29,7 +41,7 @@ class _SearchPageState extends State<SearchPage> {
       if (_searchQuery.isEmpty) {
         _searchResults = [];
       } else {
-        _searchResults = Dummy.products
+        _searchResults = _allProducts
             .where((product) =>
                 product.name.toLowerCase().contains(_searchQuery.toLowerCase()))
             .toList();
@@ -80,7 +92,7 @@ class _SearchResultsList extends StatelessWidget {
         crossAxisCount: 2,
         mainAxisSpacing: AppDefaults.padding,
         crossAxisSpacing: AppDefaults.padding,
-        childAspectRatio: 0.6, // The fix is applied here
+        childAspectRatio: 0.6,
       ),
       itemCount: searchResults.length,
       itemBuilder: (context, index) {
@@ -119,7 +131,7 @@ class _RecentSearchList extends StatelessWidget {
             separatorBuilder: (context, index) => const Divider(
               thickness: 0.1,
             ),
-            itemCount: 4, // Limiting recent searches for UI purpose
+            itemCount: 4,
           ),
         )
       ],
@@ -145,7 +157,6 @@ class _SearchPageHeader extends StatelessWidget {
           Expanded(
             child: Stack(
               children: [
-                /// Search Box
                 Form(
                   child: TextFormField(
                     initialValue: searchQuery,
@@ -168,9 +179,6 @@ class _SearchPageHeader extends StatelessWidget {
                     textInputAction: TextInputAction.search,
                     autofocus: true,
                     onChanged: onChanged,
-                    onFieldSubmitted: (v) {
-                      // Action can be added here if needed when search is submitted
-                    },
                   ),
                 ),
                 Positioned(

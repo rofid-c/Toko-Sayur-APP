@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:grocery/core/data/cart_data.dart';
-import 'package:grocery/core/models/dummy_product_model.dart';
-import 'package:grocery/core/providers/wishlist_provider.dart';
 import 'package:provider/provider.dart';
 
+// Import yang diperlukan
+import 'package:grocery/core/models/product_model.dart';
+import 'package:grocery/core/providers/cart_provider.dart';
+import 'package:grocery/core/providers/wishlist_provider.dart';
+
+// Import komponen UI
 import '../../core/components/app_back_button.dart';
 import '../../core/components/buy_now_row_button.dart';
 import '../../core/components/price_and_quantity.dart';
@@ -14,13 +17,17 @@ import '../../core/constants/app_defaults.dart';
 import '../../core/constants/app_icons.dart';
 import '../../core/routes/app_routes.dart';
 
-class ProductDetailsPage extends StatelessWidget {
+class ProductDetailsPage extends StatefulWidget {
   final ProductModel product;
 
-  const ProductDetailsPage({
-    super.key,
-    required this.product,
-  });
+  const ProductDetailsPage({super.key, required this.product});
+
+  @override
+  State<ProductDetailsPage> createState() => _ProductDetailsPageState();
+}
+
+class _ProductDetailsPageState extends State<ProductDetailsPage> {
+  int _quantity = 1;
 
   @override
   Widget build(BuildContext context) {
@@ -28,14 +35,14 @@ class ProductDetailsPage extends StatelessWidget {
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: const AppBackButton(),
-        title: Text(product.name),
+        title: Text(widget.product.name),
         actions: [
           Consumer<WishlistProvider>(
             builder: (context, wishlistProvider, child) {
-              final isWishlisted = wishlistProvider.isExist(product);
+              final isWishlisted = wishlistProvider.isExist(widget.product);
               return IconButton(
                 onPressed: () {
-                  wishlistProvider.toggleWishlist(product);
+                  wishlistProvider.toggleWishlist(widget.product);
                 },
                 icon: SvgPicture.asset(
                   isWishlisted ? AppIcons.heartActive : AppIcons.heartOutlined,
@@ -51,16 +58,25 @@ class ProductDetailsPage extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppDefaults.padding),
           child: BuyNowRow(
             onBuyButtonTap: () {
+              // TODO: Implement navigation to checkout with the current item
               Navigator.pushNamed(context, AppRoutes.checkoutPage);
             },
             onCartButtonTap: () {
-              final currentCartItems = cartItemsNotifier.value;
-              final updatedCartItems = [...currentCartItems, product];
-              cartItemsNotifier.value = updatedCartItems;
+              // Menggunakan CartProvider untuk menambahkan item
+              final cartProvider = Provider.of<CartProvider>(context, listen: false);
 
+              // Logika untuk menambahkan item dengan kuantitas yang dipilih.
+              // Ini memanggil `addItem` berulang kali. Meskipun tidak ideal,
+              // ini memastikan kuantitas yang benar ditambahkan ke keranjang.
+              for (int i = 0; i < _quantity; i++) {
+                cartProvider.addItem(widget.product);
+              }
+
+              // Menampilkan notifikasi kepada pengguna
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('${product.name} telah ditambahkan ke troli Anda'),
+                  content: Text(
+                      '$_quantity ${widget.product.name} telah ditambahkan ke troli Anda'),
                   behavior: SnackBarBehavior.floating,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppDefaults.padding),
@@ -81,30 +97,34 @@ class ProductDetailsPage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            ProductImagesSlider(images: product.images),
+            ProductImagesSlider(images: widget.product.images),
             Padding(
               padding: const EdgeInsets.all(AppDefaults.padding),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    product.name,
+                    widget.product.name,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                   ),
                   const SizedBox(height: 8),
-                  Text('Berat: ${product.weight}'),
+                  Text('Berat: ${widget.product.weight}'),
                 ],
               ),
             ),
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: AppDefaults.padding),
+              padding: const EdgeInsets.symmetric(horizontal: AppDefaults.padding),
               child: PriceAndQuantityRow(
-                currentPrice: product.price,
-                orginalPrice: product.mainPrice,
-                quantity: 0,
+                currentPrice: widget.product.price,
+                orginalPrice: widget.product.mainPrice,
+                quantity: _quantity,
+                onQuantityChange: (newQuantity) {
+                  setState(() {
+                    _quantity = newQuantity;
+                  });
+                },
               ),
             ),
             const SizedBox(height: 8),
@@ -122,7 +142,7 @@ class ProductDetailsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Ini adalah ${product.name.toLowerCase()} yang segar dan berkualitas tinggi. Sempurna untuk makanan harian Anda!',
+                    'Ini adalah ${widget.product.name.toLowerCase()} yang segar dan berkualitas tinggi. Sempurna untuk makanan harian Anda!',
                   ),
                 ],
               ),

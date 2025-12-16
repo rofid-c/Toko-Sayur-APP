@@ -4,19 +4,22 @@ import '../../../core/constants/constants.dart';
 import 'checkout_payment_card_tile.dart';
 
 class PaymentSystem extends StatefulWidget {
-  const PaymentSystem({super.key});
+  const PaymentSystem({super.key, required this.onPaymentMethodChanged});
+
+  final ValueChanged<int> onPaymentMethodChanged;
 
   @override
   State<PaymentSystem> createState() => _PaymentSystemState();
 }
 
 class _PaymentSystemState extends State<PaymentSystem> {
-  int selectedIndex = 0; // 0: MasterCard, 1: PayPal, 2: COD
+  int selectedIndex = 0; // 0: DANA, 1: COD
 
   void _selectPayment(int index) {
     setState(() {
       selectedIndex = index;
     });
+    widget.onPaymentMethodChanged(index);
   }
 
   @override
@@ -45,22 +48,16 @@ class _PaymentSystemState extends State<PaymentSystem> {
           child: Row(
             children: [
               PaymentCardTile(
-                label: 'Master Card',
-                icon: AppIcons.masterCard,
+                label: 'DANA',
+                icon: AppIcons.dana,
                 isActive: selectedIndex == 0,
                 onTap: () => _selectPayment(0),
               ),
               PaymentCardTile(
-                label: 'Paypal',
-                icon: AppIcons.paypal,
+                label: 'COD',
+                icon: AppIcons.cashOnDelivery,
                 isActive: selectedIndex == 1,
                 onTap: () => _selectPayment(1),
-              ),
-              PaymentCardTile(
-                label: 'Cash On Delivery',
-                icon: AppIcons.cashOnDelivery,
-                isActive: selectedIndex == 2,
-                onTap: () => _selectPayment(2),
               ),
             ],
           ),

@@ -3,45 +3,19 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../constants/constants.dart';
 
-class PriceAndQuantityRow extends StatefulWidget {
+class PriceAndQuantityRow extends StatelessWidget {
   const PriceAndQuantityRow({
     super.key,
     required this.currentPrice,
     required this.orginalPrice,
     required this.quantity,
+    this.onQuantityChange,
   });
 
   final double currentPrice;
   final double orginalPrice;
   final int quantity;
-
-  @override
-  State<PriceAndQuantityRow> createState() => _PriceAndQuantityRowState();
-}
-
-class _PriceAndQuantityRowState extends State<PriceAndQuantityRow> {
-  int quantity = 1;
-
-  onQuantityIncrease() {
-    quantity++;
-    setState(() {});
-  }
-
-  onQuantityDecrease() {
-    if (quantity > 1) {
-      quantity--;
-      setState(() {});
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    quantity = widget.quantity;
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      setState(() {});
-    });
-  }
+  final void Function(int)? onQuantityChange;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +24,7 @@ class _PriceAndQuantityRowState extends State<PriceAndQuantityRow> {
       children: [
         /* <---- Price -----> */
         Text(
-          'Rp${widget.orginalPrice.toStringAsFixed(0)}',
+          'Rp${orginalPrice.toStringAsFixed(0)}',
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 color: Colors.black,
                 fontWeight: FontWeight.bold,
@@ -59,7 +33,7 @@ class _PriceAndQuantityRowState extends State<PriceAndQuantityRow> {
         ),
         const SizedBox(width: AppDefaults.padding),
         Text(
-          'Rp${widget.currentPrice.toStringAsFixed(0)}',
+          'Rp${currentPrice.toStringAsFixed(0)}',
           style: Theme.of(context)
               .textTheme
               .headlineSmall
@@ -71,7 +45,7 @@ class _PriceAndQuantityRowState extends State<PriceAndQuantityRow> {
         Row(
           children: [
             IconButton(
-              onPressed: onQuantityIncrease,
+              onPressed: () => onQuantityChange?.call(quantity + 1),
               icon: SvgPicture.asset(AppIcons.addQuantity),
               constraints: const BoxConstraints(),
             ),
@@ -86,7 +60,11 @@ class _PriceAndQuantityRowState extends State<PriceAndQuantityRow> {
               ),
             ),
             IconButton(
-              onPressed: onQuantityDecrease,
+              onPressed: () {
+                if (quantity > 1) {
+                  onQuantityChange?.call(quantity - 1);
+                }
+              },
               icon: SvgPicture.asset(AppIcons.removeQuantity),
               constraints: const BoxConstraints(),
             ),

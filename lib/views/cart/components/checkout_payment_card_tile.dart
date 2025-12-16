@@ -19,6 +19,13 @@ class PaymentCardTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Widget iconWidget;
+    if (icon.endsWith('.svg')) {
+      iconWidget = SvgPicture.asset(icon);
+    } else {
+      iconWidget = Image.asset(icon, height: 24); // Adjust height as needed
+    }
+
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Material(
@@ -43,7 +50,7 @@ class PaymentCardTile extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SvgPicture.asset(icon),
+                iconWidget,
                 const SizedBox(height: 8),
                 Text(
                   label,

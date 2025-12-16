@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:grocery/core/data/cart_data.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/components/app_back_button.dart';
 import '../../core/constants/app_defaults.dart';
+import '../../core/providers/cart_provider.dart';
 import '../../core/routes/app_routes.dart';
-import 'components/coupon_code_field.dart';
 import 'components/items_totals_price.dart';
 import 'components/single_cart_item_tile.dart';
 import 'empty_cart_page.dart';
 
-class CartPage extends StatefulWidget {
+class CartPage extends StatelessWidget {
   const CartPage({
     super.key,
     this.isHomePage = false,
@@ -18,37 +18,29 @@ class CartPage extends StatefulWidget {
   final bool isHomePage;
 
   @override
-  State<CartPage> createState() => _CartPageState();
-}
-
-class _CartPageState extends State<CartPage> {
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.isHomePage
+      appBar: isHomePage
           ? null
           : AppBar(
               leading: const AppBackButton(),
-              title: const Text('Cart Page'),
+              title: const Text('Keranjang Saya'),
             ),
       body: SafeArea(
-        child: ValueListenableBuilder(
-          valueListenable: cartItemsNotifier,
-          builder: (context, cartItems, child) {
-            if (cartItems.isEmpty) {
+        child: Consumer<CartProvider>(
+          builder: (context, cart, child) {
+            if (cart.items.isEmpty) {
               return const EmptyCartPage();
             } else {
               return SingleChildScrollView(
                 child: Column(
                   children: [
                     ...List.generate(
-                      cartItems.length,
+                      cart.items.length,
                       (index) => SingleCartItemTile(
-                        product: cartItems[index],
-                        index: index,
+                        product: cart.items[index],
                       ),
                     ),
-                    const CouponCodeField(),
                     const ItemTotalsAndPrice(),
                     SizedBox(
                       width: double.infinity,
@@ -56,8 +48,7 @@ class _CartPageState extends State<CartPage> {
                         padding: const EdgeInsets.all(AppDefaults.padding),
                         child: ElevatedButton(
                           onPressed: () {
-                            Navigator.pushNamed(
-                                context, AppRoutes.checkoutPage);
+                            Navigator.pushNamed(context, AppRoutes.checkoutPage);
                           },
                           child: const Text('Checkout'),
                         ),
